@@ -1,0 +1,49 @@
+name: planner_app
+description: "Paper tarzı dijital ajanda ve not defteri. Kalemle yazı/çizim, sticker, şablon ve export desteği."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Yerel depolama (JSON dosya tabanlı - tüm platformlarda çalışır)
+  path_provider: ^2.1.5
+  shared_preferences: ^2.3.4
+
+  # Tarih işlemleri
+  intl: ^0.20.2
+
+  # PDF/PNG Export
+  pdf: ^3.11.2
+  printing: ^5.13.5
+
+  # Dosya paylaşımı
+  share_plus: ^10.1.4
+  file_picker: ^8.1.7
+
+  # Yardımcı paketler
+  collection: ^1.19.1
+  uuid: ^4.5.1
+  image_picker: ^1.1.2
+  flutter_colorpicker: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/stickers/

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="notnot — Dijital kalem defteri ve planlama uygulaması. Kalemle yaz, çiz, planla.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- PWA + iOS "Ana Ekrana Ekle" meta tag'leri -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="notnot">
+  <meta name="theme-color" content="#A8E6CF">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icons/Icon-512.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>notnot</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Splash screen — yükleme sırasında görünen ekran */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      overflow: hidden;
+    }
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .loading h1 {
+      font-size: 32px;
+      color: #2C3E50;
+      margin-bottom: 8px;
+    }
+    .loading p {
+      font-size: 14px;
+      color: #95A5A6;
+    }
+    .loading .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #A8E6CF;
+      border-top: 4px solid transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-top: 20px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <h1>📝 notnot</h1>
+    <p>Yükleniyor...</p>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // Yükleme ekranını Flutter hazır olduğunda kaldır
+    window.addEventListener('flutter-first-frame', function() {
+      const loading = document.getElementById('loading');
+      if (loading) loading.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
